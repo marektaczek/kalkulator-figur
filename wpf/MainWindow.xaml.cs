@@ -20,5 +20,36 @@ namespace wpf
         {
             InitializeComponent();
         }
+
+        private void obliczPole(object sender, RoutedEventArgs e)
+        {
+            var bokKwadratu = int.Parse(bk.Text);
+
+            pk.Text = Math.Pow(bokKwadratu, 2).ToString();
+
+          
+        }
+
+        private void obliczObwod(object sender, RoutedEventArgs e)
+        {
+            var bokKwadratu = int.Parse(bk.Text);
+
+            ok.Text = (4 * bokKwadratu).ToString();
+        }
+
+        private void obliczPoleP(object sender, RoutedEventArgs e)
+        {
+            var bokprostokata1 = int.Parse(bp1.Text);
+            var bokprostokata2 = int.Parse(bp2.Text);
+
+            pp.Text = (bokprostokata1*bokprostokata2).ToString();
+        }
+
+        private void obliczObwodP(object sender, RoutedEventArgs e)
+        {
+            var bokprostokata1 = int.Parse(bp1.Text);
+            var bokprostokata2 = int.Parse(bp2.Text);
+            op.Text = (2*bokprostokata1 + 2*bokprostokata2).ToString();
+        }
     }
 }

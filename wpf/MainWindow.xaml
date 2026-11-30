@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:wpf"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="kalkulator-figur" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -44,23 +44,25 @@
                FontSize="20"/>
         <Label Grid.Column="1" Grid.Row="1"
                Content="Bok kwadratu:"/>
-        <TextBox Grid.Column="2" Grid.Row="1" Margin="5"/>
+        <TextBox Grid.Column="2" Grid.Row="1" Margin="5" x:Name="bk"/>
         <Label Grid.Column="1" Grid.Row="2"
                Content="Pole kwadratu:"/>
-        <TextBox Grid.Column="2" Grid.Row="2" Margin="5"/>
+        <TextBox Grid.Column="2" Grid.Row="2" Margin="5" IsReadOnly="True" x:Name="pk"/>
         <Label Grid.Column="1" Grid.Row="3"
                Content="Obów kwadratu:"/>
-        <TextBox Grid.Column="2" Grid.Row="3" Margin="5"/>
+        <TextBox Grid.Column="2" Grid.Row="3" Margin="5"  IsReadOnly="True" x:Name="ok"/>
         <Button Grid.Column="3" Grid.Row="1"
                 Grid.RowSpan="3"
                 Width="100"
                 Height="90"
-                Content="oblicz Pole"/>
+                Content="oblicz Pole"
+                Click="obliczPole"/>
         <Button Grid.Column="4" Grid.Row="1"
                 Grid.RowSpan="3"
                 Width="100"
                 Height="90"
-                Content="oblicz Obwód"/>
+                Content="oblicz Obwód"
+                Click="obliczObwod"/>
         <Label VerticalContentAlignment="Center"
                HorizontalContentAlignment="Center"
                Content="Prostokąt"
@@ -79,25 +81,27 @@
            />
         <Label Grid.Column="1" Grid.Row="5"
         Content="Bok Prostokąta:"/>
-        <TextBox Grid.Column="2" Grid.Row="5" Margin="5"/>
+        <TextBox Grid.Column="2" Grid.Row="5" Margin="5" x:Name="bp1"/>
         <Label Grid.Column="1" Grid.Row="6"
         Content="Bok Prostokąta:"/>
-        <TextBox Grid.Column="2" Grid.Row="6" Margin="5"/>
+        <TextBox Grid.Column="2" Grid.Row="6" Margin="5" x:Name="bp2"/>
         <Label Grid.Column="1" Grid.Row="7"
         Content="Pole Prostokąta:"/>
-        <TextBox Grid.Column="2" Grid.Row="7" Margin="5"/>
-        <Label Grid.Column="1" Grid.Row="8"
+        <TextBox Grid.Column="2" Grid.Row="7" Margin="5"  IsReadOnly="True" x:Name="pp"/>
+        <Label Grid.Column="1" Grid.Row="8" 
         Content="Obów prostokąta:"/>
-        <TextBox Grid.Column="2" Grid.Row="8" Margin="5"/>
+        <TextBox Grid.Column="2" Grid.Row="8" Margin="5"  IsReadOnly="True" x:Name="op"/>
         <Button Grid.Column="3" Grid.Row="5"
          Grid.RowSpan="3"
          Width="100"
          Height="90"
-         Content="oblicz Pole"/>
+         Content="oblicz Pole"
+         Click="obliczPoleP"/>
         <Button Grid.Column="4" Grid.Row="5"
          Grid.RowSpan="3"
          Width="100"
          Height="90"
-         Content="oblicz Obwód"/>
+         Content="oblicz Obwód"
+         Click="obliczObwodP"/>
     </Grid>
 </Window>
