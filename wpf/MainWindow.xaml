@@ -5,9 +5,21 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:wpf"
         mc:Ignorable="d"
-        Title="kalkulator-figur" Height="450" Width="800">
+        Title="kalkulator-figur" Height="900" Width="800" FontSize="15" FontFamily="Yu Gothic UI">
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -53,14 +65,12 @@
         <TextBox Grid.Column="2" Grid.Row="3" Margin="5"  IsReadOnly="True" x:Name="ok"/>
         <Button Grid.Column="3" Grid.Row="1"
                 Grid.RowSpan="3"
-                Width="100"
-                Height="90"
+                Margin="15"
                 Content="oblicz Pole"
                 Click="obliczPole"/>
         <Button Grid.Column="4" Grid.Row="1"
                 Grid.RowSpan="3"
-                Width="100"
-                Height="90"
+                Margin="15"
                 Content="oblicz Obwód"
                 Click="obliczObwod"/>
         <Label VerticalContentAlignment="Center"
@@ -73,35 +83,81 @@
                Height="35"
                FontSize="20"/>
         <Rectangle Grid.Row="5" Grid.ColumnSpan="1"
-           Grid.Column="0" Grid.RowSpan="4"
-           Fill="DarkCyan"
-           Width="200"
-           Height="100"
-           Margin="20"
-           />
+                   Grid.Column="0" Grid.RowSpan="4"
+                   Fill="DarkCyan"
+                   Width="200"
+                   Height="100"
+                   Margin="10"/>
         <Label Grid.Column="1" Grid.Row="5"
-        Content="Bok Prostokąta:"/>
+               Content="Bok Prostokąta:"/>
         <TextBox Grid.Column="2" Grid.Row="5" Margin="5" x:Name="bp1"/>
         <Label Grid.Column="1" Grid.Row="6"
-        Content="Bok Prostokąta:"/>
+               Content="Bok Prostokąta:"/>
         <TextBox Grid.Column="2" Grid.Row="6" Margin="5" x:Name="bp2"/>
         <Label Grid.Column="1" Grid.Row="7"
-        Content="Pole Prostokąta:"/>
+               Content="Pole Prostokąta:"/>
         <TextBox Grid.Column="2" Grid.Row="7" Margin="5"  IsReadOnly="True" x:Name="pp"/>
         <Label Grid.Column="1" Grid.Row="8" 
-        Content="Obów prostokąta:"/>
+               Content="Obów prostokąta:"/>
         <TextBox Grid.Column="2" Grid.Row="8" Margin="5"  IsReadOnly="True" x:Name="op"/>
         <Button Grid.Column="3" Grid.Row="5"
-         Grid.RowSpan="3"
-         Width="100"
-         Height="90"
-         Content="oblicz Pole"
-         Click="obliczPoleP"/>
+                Grid.RowSpan="3"
+                Margin="15,15,15,5"
+                Content="oblicz Pole"
+                Click="obliczPoleP"/>
         <Button Grid.Column="4" Grid.Row="5"
-         Grid.RowSpan="3"
-         Width="100"
-         Height="90"
-         Content="oblicz Obwód"
-         Click="obliczObwodP"/>
+                Grid.RowSpan="3"
+                Margin="15,15,15,5"
+                Content="oblicz Obwód"
+                Click="obliczObwodP"/>
+        
+        <Label VerticalContentAlignment="Center"
+               HorizontalContentAlignment="Center"
+                Content="Trójkąt"
+                Grid.Column="0"
+                Grid.Row="10"
+                Grid.ColumnSpan="5"
+                Background="LightGray"
+                Height="35"
+                FontSize="20"/>
+        <Polygon Points="75,0 0,129.9 150,129.9"
+                 Grid.Column="0"
+                 Grid.Row="11"
+                 Grid.RowSpan="6"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 Fill="Red"
+                 Margin="10" />
+        <Label Content="bok a trójkąta:" Grid.Column="1" Grid.Row="11"/>
+        <TextBox Margin="5" Grid.Column="2" Grid.Row="11" x:Name="bt1"/>
+        <Label Content="bok b trójkąta:" Grid.Column="1" Grid.Row="12"/>
+        <TextBox Margin="5" Grid.Column="2" Grid.Row="12" x:Name="bt2"/>
+        <Label Content="bok c trójkąta:" Grid.Column="1" Grid.Row="13"/>
+        <TextBox Margin="5" Grid.Column="2" Grid.Row="13" x:Name="bt3"/>
+        <Label Content="wysokość trójkąta" Grid.Column="1" Grid.Row="14"/>
+        <TextBox Margin="5" Grid.Column="2" Grid.Row="14" IsReadOnly="True" x:Name="wt"/>
+        <Label Content="pole trójkąta" Grid.Column="1" Grid.Row="15"/>
+        <TextBox Margin="5" Grid.Column="2" Grid.Row="15" IsReadOnly="True" x:Name="pt"/>
+        <Label Content="obwód trójkąta" Grid.Column="1" Grid.Row="16"/>
+        <TextBox Margin="5" Grid.Column="2" Grid.Row="16" IsReadOnly="True" x:Name="ot"/>
+        <Button Grid.Column="3" Grid.Row="11" 
+                Grid.RowSpan="3"
+                Margin="15"
+                Content="oblicz wysokość"
+                Click="obliczWysokoscT"
+                FontSize="13"/>
+        <Button Grid.Column="4" Grid.Row="11" 
+                Grid.RowSpan="3"
+                Margin="15"
+                Content="oblicz Pole"
+                Click="obliczPoleT"
+                FontSize="13"/>
+        <Button Grid.Column="3" Grid.Row="14" 
+                Grid.RowSpan="3" Grid.ColumnSpan="2"
+                Margin="10"
+                Content="oblicz Obwód"
+                Click="obliczObwodT"
+                FontSize="13"/>
+
     </Grid>
 </Window>

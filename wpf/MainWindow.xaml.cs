@@ -23,33 +23,121 @@ namespace wpf
 
         private void obliczPole(object sender, RoutedEventArgs e)
         {
-            var bokKwadratu = int.Parse(bk.Text);
+            if (int.TryParse(bk.Text, out int bokKwadratu))
+            {
+                pk.Text = Math.Pow(bokKwadratu, 2).ToString();
+            }
+            else
+            {
+                MessageBox.Show("Długośc boku musi być liczbą", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
 
-            pk.Text = Math.Pow(bokKwadratu, 2).ToString();
-
-          
         }
 
         private void obliczObwod(object sender, RoutedEventArgs e)
         {
-            var bokKwadratu = int.Parse(bk.Text);
-
-            ok.Text = (4 * bokKwadratu).ToString();
+            if (int.TryParse(bk.Text, out int bokKwadratu))
+            {
+                ok.Text = (bokKwadratu * 4).ToString();
+            }
+            else
+            {
+                MessageBox.Show("Długośc boku musi być liczbą", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         private void obliczPoleP(object sender, RoutedEventArgs e)
         {
-            var bokprostokata1 = int.Parse(bp1.Text);
-            var bokprostokata2 = int.Parse(bp2.Text);
+            if (int.TryParse(bp1.Text, out int bokProstokata1) && int.TryParse(bp2.Text, out int bokProstokata2))
+            {
+                pp.Text = (bokProstokata1 * bokProstokata2).ToString();
+            }
+            else
+            {
+                MessageBox.Show("Długośc boku musi być liczbą", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
 
-            pp.Text = (bokprostokata1*bokprostokata2).ToString();
+            
         }
 
         private void obliczObwodP(object sender, RoutedEventArgs e)
         {
-            var bokprostokata1 = int.Parse(bp1.Text);
-            var bokprostokata2 = int.Parse(bp2.Text);
-            op.Text = (2*bokprostokata1 + 2*bokprostokata2).ToString();
+            if (int.TryParse(bp1.Text, out int bokProstokata1) && int.TryParse(bp2.Text, out int bokProstokata2))
+            {
+                op.Text = (bokProstokata1 * 2 + bokProstokata2 * 2).ToString();
+            }
+            else
+            {
+                MessageBox.Show("Długośc boku musi być liczbą", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private double Heron(int a, int b, int c)
+        {
+            double p = (a + b + c) / 2.0;
+            return Math.Sqrt(p * (p - a) * (p - b) * (p - c));
+        }
+
+        private void obliczWysokoscT(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(bt1.Text, out int a) && int.TryParse(bt2.Text, out int b) && int.TryParse(bt3.Text, out int c) && a > 0 && b > 0 && c > 0)
+            {
+                if (a + b <= c || a + c <= b || b + c <= a)
+                {
+                    MessageBox.Show("Z podanych odcinków nie można zbudować trójkąta.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+                else
+                {
+                    double pole = Heron(a, b, c);
+                    double wysokosc = (2.0 * pole) / a;
+                    wt.Text = wysokosc.ToString("0.##");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Długość boku musi być dodatnią liczbą.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void obliczPoleT(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(bt1.Text, out int a) && int.TryParse(bt2.Text, out int b) && int.TryParse(bt3.Text, out int c) && a > 0 && b > 0 && c > 0)
+            {
+                if (a + b <= c || a + c <= b || b + c <= a)
+                {
+                    MessageBox.Show("Z podanych odcinków nie można zbudować trójkąta.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+                else
+                {
+                    double pole = Heron(a, b, c);
+                    pt.Text = pole.ToString("0.##");
+                }
+
+            }
+            else
+            {
+                MessageBox.Show("Długość boku musi być dodatnią liczbą.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void obliczObwodT(object sender, RoutedEventArgs e)
+        {
+            if (int.TryParse(bt1.Text, out int a) && int.TryParse(bt2.Text, out int b) && int.TryParse(bt3.Text, out int c) && a > 0 && b > 0 && c > 0)
+            {
+                if (a + b <= c || a + c <= b || b + c <= a)
+                {
+                    MessageBox.Show("Z podanych odcinków nie można zbudować trójkąta.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+                else
+                {
+                    int obwod = a + b + c;
+                    ot.Text = obwod.ToString();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Długość boku musi być dodatnią liczbą.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
     }
 }
