@@ -139,5 +139,31 @@ namespace wpf
                 MessageBox.Show("Długość boku musi być dodatnią liczbą.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+
+        private void obliczPoleO(object sender, RoutedEventArgs e)
+        {
+            if (double.TryParse(ro.Text, out double promien) && promien > 0)
+            {
+                double pole = Math.PI * Math.Pow(promien, 2);
+                po.Text = pole.ToString("0.##");
+            }
+            else
+            {
+                MessageBox.Show("Długość promienia musi być dodatnia.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void obliczObwodO(object sender, RoutedEventArgs e)
+        {
+            if (double.TryParse(ro.Text, out double promien) && promien > 0)
+            {
+                double obw = 2 * Math.PI * promien;
+                oo.Text = obw.ToString("0.##");
+            }
+            else
+            {
+                MessageBox.Show("Długość promienia musi być dodatnia.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
     }
 }
